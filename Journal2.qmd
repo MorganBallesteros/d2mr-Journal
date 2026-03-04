@@ -1,6 +1,6 @@
 ---
 title: "Journal 2"
-Author: Morgan Ballesteros
+author: Morgan Ballesteros
 format: pdf
 ---
 
