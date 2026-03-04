@@ -1,0 +1,227 @@
+---
+title: "Journal 2"
+Author: Morgan Ballesteros
+format: pdf
+---
+
+# Overview
+
+This journal documents my progress learning R and RStudio through programming exercises, data analysis tasks, and debugging sessions. The entries emphasize both conceptual understanding and the process of resolving coding errors.
+
+---
+
+## Entry – January 28, 2026
+
+**Focus:** Understanding iteration and control flow in R
+
+### Things I Learned
+- Learned how loops (`for`, `while`) iterate over elements in a vector.
+- Understood that loops execute code sequentially and that each iteration updates the program state.
+- Recognized the importance of vector length and indexing when iterating through data.
+- Began distinguishing between **element-based iteration** and **index-based iteration**.
+
+### Debugging Process
+- Encountered errors where loops returned `NULL` or incomplete results.
+- Investigated by checking vector lengths and confirming that loop indices stayed within bounds.
+- Learned that forgetting to increment a counter or mis-specifying a termination condition can halt loops prematurely.
+
+### Reflection
+This exercise clarified how R evaluates loops step by step. I began developing a clearer mental model of how program state changes during iteration.
+
+---
+
+## Entry – January 30, 2026
+
+**Focus:** Functions and reusable code
+
+### Things I Learned
+- Learned how to define functions with arguments using `function()`.
+- Understood that the final expression in a function is returned automatically.
+- Learned the difference between **printing output** and **returning a value**.
+- Practiced using conditional statements (`if`, `else`) inside functions.
+
+### Debugging Process
+- Initially confused `print()` with returning values, which caused downstream functions to fail.
+- Discovered missing braces `{}` around multi-line function bodies caused parsing errors.
+- Corrected logical operators and improved readability by separating conditional blocks.
+
+### Reflection
+Writing functions revealed that much of programming clarity depends on understanding how values flow through functions rather than just writing correct syntax.
+
+---
+
+## Entry – February 1, 2026
+
+**Focus:** Conditional logic and vector evaluation
+
+### Things I Learned
+- Practiced writing logical conditions that check properties of vector elements.
+- Learned that logical operators determine whether code executes within conditional blocks.
+- Understood that vectorized operations can sometimes replace explicit loops.
+
+### Debugging Process
+- Encountered problems where conditional statements never evaluated to `TRUE`.
+- Diagnosed that mismatched conditions were filtering out all elements.
+- Solved the issue by testing conditional expressions independently before embedding them in loops.
+
+### Reflection
+Testing logical statements independently before embedding them in larger structures significantly reduces debugging complexity.
+
+---
+
+## Entry – February 2, 2026
+
+**Focus:** Debugging logical conditions in loops
+
+### Things I Learned
+- Improved understanding of how loops interact with conditional filters.
+- Learned to build vectors dynamically using concatenation (`c()`).
+- Recognized how loop termination conditions determine when iteration stops.
+
+### Debugging Process
+- Encountered situations where loops produced empty vectors.
+- Traced the issue to overly restrictive conditions.
+- Checked intermediate values by printing variables inside the loop.
+
+### Reflection
+This experience reinforced that debugging often requires inspecting intermediate states rather than only examining final output.
+
+---
+
+## Entry – February 6, 2026
+
+**Focus:** Text analysis and word frequency analysis
+
+### Things I Learned
+- Learned how to analyze political manifestos by counting occurrences of specific words.
+- Understood the need to preprocess text data before analysis.
+- Learned that case normalization and tokenization are necessary before counting words.
+
+### Debugging Process
+- Initial attempts produced inaccurate counts due to inconsistent capitalization and punctuation.
+- Adjusted preprocessing steps to standardize the text.
+- Confirmed results by comparing counts from different approaches.
+
+### Reflection
+Text analysis requires careful preprocessing; otherwise, frequency counts can misrepresent the underlying data.
+
+---
+
+## Entry – February 9, 2026
+
+**Focus:** Data wrangling using the tidyverse
+
+### Things I Learned
+- Learned that data wrangling involves cleaning, transforming, and reshaping datasets.
+- Became familiar with core tidyverse verbs:
+  - `filter()` for selecting rows
+  - `mutate()` for creating variables
+  - `select()` for choosing columns
+  - `summarize()` for aggregation
+- Understood that tidyverse functions operate within a consistent grammar of data manipulation.
+
+### Debugging Process
+- Encountered issues where functions behaved unexpectedly due to masked functions from different packages.
+- Learned to interpret tidyverse conflict messages in the console.
+- Checked column names and data structure when operations failed.
+
+### Reflection
+Understanding the tidyverse grammar simplified complex data transformations.
+
+---
+
+## Entry – February 13, 2026
+
+**Focus:** Dataset validation and column renaming
+
+### Things I Learned
+- Learned how to check dataset equality using `all.equal()`.
+- Understood that datasets may appear identical but differ in attributes.
+- Learned how column renaming affects downstream data processing.
+
+### Debugging Process
+- Encountered discrepancies between datasets that appeared identical.
+- Used diagnostic tools to inspect column names and data types.
+- Identified attribute differences causing validation failures.
+
+### Reflection
+Data validation requires attention not only to values but also to metadata and object attributes.
+
+---
+
+## Entry – February 16, 2026
+
+**Focus:** Quarto reports and reproducible analysis
+
+### Things I Learned
+- Learned how Quarto integrates code, narrative text, and output in a single document.
+- Practiced structuring a report with labeled code chunks.
+- Learned how to load external scripts using `source()` within a Quarto document.
+
+### Debugging Process
+- Encountered issues where functions defined in external scripts were unavailable during rendering.
+- Diagnosed that the script needed to be sourced inside the Quarto setup chunk.
+- Ensured chunk options suppressed unnecessary console messages.
+
+### Reflection
+Quarto emphasizes reproducibility by requiring that all analysis steps execute within a single document environment.
+
+---
+
+## Entry – February 17, 2026
+
+**Focus:** Data visualization with ggplot2
+
+### Things I Learned
+- Learned how to construct plots using `ggplot2`.
+- Understood that plots are built through layered components:
+  - data
+  - aesthetics
+  - geometric objects
+- Learned how plots change when modifying aesthetics or geometry layers.
+
+### Debugging Process
+- Observed discrepancies between two versions of plotting code.
+- Compared how aesthetics were mapped in each version.
+- Determined that differences arose from changes in variable mapping and data transformations prior to plotting.
+
+### Reflection
+Visualization errors often originate earlier in the data pipeline rather than within plotting code itself.
+
+---
+
+## Entry – February 18, 2026
+
+**Focus:** Scoring political manifestos in R
+
+### Things I Learned
+- Learned how to structure analysis pipelines that score documents according to predefined criteria.
+- Understood how processed outputs can be imported into reports for visualization and interpretation.
+- Recognized the importance of separating data processing from reporting.
+
+### Debugging Process
+- Encountered issues importing processed scoring outputs into Quarto.
+- Diagnosed that file paths were incorrect relative to the project directory.
+- Corrected the file structure and confirmed that the dataset loaded successfully.
+
+### Reflection
+Maintaining a clear project directory structure prevents many reproducibility issues.
+
+---
+
+## Entry – February 27, 2026
+
+**Focus:** Integrating scripts, reports, and analysis pipelines
+
+### Things I Learned
+- Learned how to connect multiple scripts within a project workflow.
+- Understood how functions defined in external files can be reused across analyses.
+- Recognized the benefits of modularizing code into scripts rather than embedding everything in a single document.
+
+### Debugging Process
+- Encountered failures when scripts were not properly sourced or paths were incorrect.
+- Verified file locations and corrected relative paths.
+- Tested individual scripts independently before integrating them into the main report.
+
+### Reflection
+Developing a modular workflow improves clarity, reproducibility, and maintainability of data analysis projects.
